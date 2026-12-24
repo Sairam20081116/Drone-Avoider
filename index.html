@@ -7,7 +7,111 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="gameCanvas" aria-label="Drone Avoider Game Canvas"></canvas>
+  <div id="game-container">
+    <canvas id="gameCanvas" aria-label="Drone Avoider Game Canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <span class="hud-badge" id="hud-level">LEVEL 1</span>
+        <span class="hud-item">SCORE: <strong id="hud-score">0</strong></span>
+      </div>
+      <div class="hud-center">
+        <div class="meter-label">DETECTION</div>
+        <div class="meter-track">
+          <div id="detection-fill" class="meter-fill"></div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <span class="hud-item">TIME: <strong id="hud-timer">90</strong>s</span>
+        <button id="btn-mute" class="hud-btn" title="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="hud-btn" title="Pause Game">⏸</button>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu-overlay" class="overlay">
+      <div class="panel">
+        <div class="badge">STEALTH TACTICAL 2D</div>
+        <h1>DRONE AVOIDER</h1>
+        <p class="subtitle">Infiltrate the security compound. Avoid aerial surveillance cones, use cover, and reach the exit.</p>
+        <div class="level-preview">
+          <span>2 Levels</span> • <span>Patrol Drones</span> • <span>Moving Blockers</span>
+        </div>
+        <div class="btn-group">
+          <button id="btn-play" class="btn btn-primary">PLAY GAME</button>
+          <button id="btn-instructions" class="btn btn-secondary">INSTRUCTIONS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div id="instructions-overlay" class="overlay hidden">
+      <div class="panel panel-wide">
+        <h2>HOW TO PLAY</h2>
+        <div class="instructions-grid">
+          <div class="inst-card">
+            <h3>Controls</h3>
+            <p>Move with <strong>W A S D</strong> or <strong>Arrow Keys</strong>. Press <strong>P</strong> or <strong>Esc</strong> to pause.</p>
+          </div>
+          <div class="inst-card">
+            <h3>Detection Cones</h3>
+            <p>Stay out of drone surveillance cones. Exposure fills the <strong>Detection Meter</strong>—at 100%, you are caught!</p>
+          </div>
+          <div class="inst-card">
+            <h3>Safe Zones &amp; Cover</h3>
+            <p>Hide behind <strong>buildings and walls</strong> to block drone line-of-sight and let your detection meter cool down.</p>
+          </div>
+          <div class="inst-card">
+            <h3>Moving Blockers &amp; Timer</h3>
+            <p>Time your movement past <strong>sliding security barriers</strong> and reach the <strong>EXIT</strong> before the timer hits 0.</p>
+          </div>
+        </div>
+        <button id="btn-back" class="btn btn-primary">BACK TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2>GAME PAUSED</h2>
+        <div class="btn-group">
+          <button id="btn-resume" class="btn btn-primary">RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary">RESTART LEVEL</button>
+          <button id="btn-menu-pause" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory -->
+    <div id="victory-overlay" class="overlay hidden">
+      <div class="panel">
+        <div class="badge badge-success">MISSION COMPLETE</div>
+        <h2 id="victory-title">LEVEL 1 CLEARED!</h2>
+        <p id="victory-score" class="score-text">Score: 0</p>
+        <div class="btn-group">
+          <button id="btn-next-level" class="btn btn-primary">CONTINUE TO LEVEL 2</button>
+          <button id="btn-restart-victory" class="btn btn-secondary">PLAY AGAIN</button>
+          <button id="btn-menu-victory" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="panel">
+        <div class="badge badge-danger">MISSION FAILED</div>
+        <h2 id="gameover-title">DETECTED!</h2>
+        <p id="gameover-reason" class="subtitle">A surveillance drone spotted you.</p>
+        <p id="gameover-score" class="score-text">Score: 0</p>
+        <div class="btn-group">
+          <button id="btn-restart-gameover" class="btn btn-primary">RESTART LEVEL</button>
+          <button id="btn-menu-gameover" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="game.js"></script>
 </body>
 </html>
